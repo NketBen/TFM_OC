@@ -1,0 +1,8 @@
+O3-O6: MODELOS ANALITICOS, NO VALIDACION EXPERIMENTAL DE 5G O BATERIA.
+Aire 5.000 ms; edge 12.000 ms; 5G 55.000 ms; WMS 10.000 ms.
+Beacon nominal 5.000 s; capacidad gateway 2000.0 mensajes/s.
+Bateria 2000.0 mAh; fraccion util 0.800; corriente nominal 0.03500 mA.
+Modelo energetico sensibilidad: I_sleep 0.01500 mA; carga/beacon 0.000027778 mAh.
+El modelo rho=lambda/mu presupone servicio medio constante y no evalua jitter ni perdidas.
+El tiempo medio de actualizacion es Tb/2 + latencia, NO garantiza un maximo de 5 s.
+La autonomia no incluye curva de descarga ni efectos de temperatura.

@@ -1,0 +1,13 @@
+Receptores,Objetivo,Valor,Umbral,Unidad,Origen,Cumple
+12,O1,100,95,%,Simulacion M10,1
+12,O2,72.8625,90,%,Simulacion M10,0
+12,O3,0.082,1,s,Modelo analitico,1
+12,O4,2.582,5,s,Modelo analitico,1
+12,O5,5.21495388025162,1,anios,Modelo energetico,1
+12,O6,0.5,1,adimensional,Modelo de cola,1
+20,O1,100,95,%,Simulacion M10,1
+20,O2,92.0875,90,%,Simulacion M10,1
+20,O3,0.082,1,s,Modelo analitico,1
+20,O4,2.582,5,s,Modelo analitico,1
+20,O5,5.21495388025162,1,anios,Modelo energetico,1
+20,O6,0.5,1,adimensional,Modelo de cola,1
