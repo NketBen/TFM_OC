@@ -1,0 +1,107 @@
+TFM — GRAFICAS AUTOMATICAS DEL ESCENARIO COMUN
+================================================
+
+Se han añadido exclusivamente funciones de postprocesado grafico y una
+llamada al final de los dos ejecutables actuales, despues de guardar T y c.
+
+Archivos actualizados (en la raiz y en RSSI_AoA_common):
+  RSSI_fingerprinting_common_1_2026.m
+  AoA_RANSAC_common_1_2026.m
+
+Los bloques originales (incluidos algoritmos, RANSAC, calibracion, modos,
+semillas, geometria, variables, guardado de CSV y MAT) son identicos byte
+por byte a los de TFM_OC-main.zip al retirar las adiciones marcadas.
+commonWarehouse.m, verificar_pareado.m, resultados anteriores, versiones
+individuales v1_0 y carpeta historica TFM_RSSI_AoA_Common no se modifican.
+
+1. EJECUTAR Y GENERAR GRAFICAS AUTOMATICAMENTE
+---------------------------------------------
+En MATLAB, situarse en RSSI_AoA_common (o en la raiz actualizada).
+Ejemplos, sin cambiar los modos originales:
+
+    RSSI_fingerprinting_common_1_2026('nominal')
+    AoA_RANSAC_common_1_2026('nominal')
+
+Estos modos emplean 12 RX. 'pilot' emplea 20 RX. Para curvas como las
+figuras de referencia, ejecutar:
+
+    RSSI_fingerprinting_common_1_2026('sweep')
+    AoA_RANSAC_common_1_2026('sweep')
+
+El barrido de las versiones actuales es [12 16 18 20 24] RX. Se mantiene
+intacto el numero de activos de prueba: RSSI=20 y AoA=100 en 'sweep'.
+Por ello, los barridos RSSI/AoA no son estrictamente pareados entre si.
+Los modos de una densidad presentan un marcador, no una curva inventada.
+'quick' solo genera S1/S2; no se representa un S3 inexistente.
+'final' conserva su configuracion original.
+
+El programa genera, tras escribir sus CSV y MAT, una carpeta:
+    results/RSSI_common_<modo>/graficas/
+    results/AoA_common_<modo>/graficas/
+
+Cada figura se exporta en PNG de 300 ppp para la memoria y FIG editable
+para MATLAB. Las figuras se cierran tras su exportacion para no acumular
+ventanas. Abrir las FIG con openfig('ruta/al/archivo.fig').
+Si una exportacion falla, se informa con un warning; los resultados de
+simulacion ya han sido guardados. No modificar ni eliminar T o c.
+
+2. GENERAR FIGURAS SIN REPETIR SIMULACIONES
+-----------------------------------------
+Se incluye generarGraficasCommon_2026.m como utilidad independiente.
+La misma funcion esta incorporada localmente en los 2 ejecutables, que
+no necesitan el archivo auxiliar para generar graficas automaticamente.
+La utilidad independiente permite reaprovechar CSV existentes, por ejemplo
+desde RSSI_AoA_common:
+
+    generarGraficasCommon_2026('results/RSSI_common_nominal/rssi_common_replicas.csv')
+    generarGraficasCommon_2026('results/AoA_common_nominal/aoa_common_replicas.csv')
+    generarGraficasCommon_2026('results/AoA_common_sweep/aoa_common_replicas.csv')
+
+No ejecuta los algoritmos de localizacion ni sobrescribe los CSV o MAT.
+La funcion detecta RSSI/AoA a partir de las columnas de deteccion en la
+tabla y guarda las figuras en la carpeta graficas del directorio del CSV.
+Opcionalmente, se puede indicar carpeta destino como segundo argumento:
+    generarGraficasCommon_2026('mi_archivo.csv','mis_graficas')
+
+3. FIGURAS
+-----------
+RSSI (M1-M16), por escenario disponible:
+  rssi_common_barrido_O2_S1/S2/S3      Precision global <=2 m, umbral 90%.
+  rssi_common_cobertura_O1_S1/S2/S3   Cobertura, umbral 95%.
+  rssi_common_sensibilidad_NLOS_M10/M15/M16
+                                      Curvas S1/S2/S3 por método.
+  rssi_common_errores_S1/S2/S3        Error medio, RMSE y P90 de M10/M15/M16.
+  rssi_common_tras_cambio_M16         Precision antes y despues del cambio.
+  rssi_common_O7_mejora_RSSI_S2       Reduccion del error M15/M10 (30%),
+                                      mas cobertura M15 (95%).
+  rssi_common_O8_mejora_hibrida_S2    Diferencia de precision M16-M15 en pp,
+                                      IC95 de diferencias por replica;
+                                      umbral 15 pp y referencia 0.
+
+AoA (M1-M4), por escenario disponible:
+  aoa_common_barrido_O2_S1/S2/S3
+  aoa_common_cobertura_O1_S1/S2/S3
+  aoa_common_sensibilidad_NLOS_M4
+  aoa_common_errores_S1/S2/S3
+  aoa_common_tras_cambio_M4
+  aoa_common_O9_deteccion_falsas_alarmas_S1/S2/S3
+                                      M3/M4, umbrales 95% y 0,10.
+
+Media e IC95: las barras de error de las nuevas figuras representan
+intervalos de confianza de Student calculados sobre las replicas y no los
+minimos/maximos de la version antigua, ni sobre instantes correlacionados.
+Se usa betaincinv de MATLAB base; no se necesita Statistics Toolbox.
+Con una sola replica se dibuja la media sin barra de confianza. Los
+valores no disponibles se omiten; no se inventan datos ni se extrapolan
+configuraciones. Los IC pueden superar los limites fisicos en muestras
+pequeñas y se representan sin truncar.
+
+O7 = 100*(1-media(M15)/media(M10)) en S2. Ademas se comprueba la
+cobertura del 95%. O8: se emparejan replicas M15/M16 del mismo ejecutable.
+El resto del criterio O8 (coste e infraestructura) se trata en la memoria.
+O9 es PARCIAL: los CSV AoA contienen deteccion y falsas alarmas, pero no
+las series temporales individuales para verificar la recuperacion <=15 s.
+Los CSV RSSI/M16 no contienen datos de deteccion individual.
+O3-O6 pertenecen al modelo de comunicaciones independiente, no se
+fabrican graficas de esos objetivos a partir de resultados de localizacion.
+
