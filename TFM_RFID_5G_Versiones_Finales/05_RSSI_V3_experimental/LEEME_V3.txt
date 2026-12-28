@@ -1,0 +1,24 @@
+RSSI V3 — MATLAB R2018b o posterior
+Mantener todos los archivos en Current Folder.
+1. RSSI_fingerprinting_v3_2026('quick') : prueba funcional pequeña, no concluyente.
+2. RSSI_fingerprinting_v3_2026('pilot') : 20 RX, S2, 60 validacion, 100 test, 5 replicas.
+3. RSSI_fingerprinting_v3_2026('sweep') : 12–20 RX, S1–S3.
+4. RSSI_fingerprinting_v3_2026('extended') : 24–48 RX, S2.
+5. RSSI_fingerprinting_v3_2026('final') : 20 RX, S2, 30 replicas nuevas (semillas 300001–300030).
+El modo final está fijado a 20 RX; si se elige otra configuración, editar antes de ejecutar.
+Resultados: results/RSSI_v3_<modo>/replicas.csv, summary.csv, parameters.csv,
+paired_vs_M10.csv, ejemplos MAT y PNG. El piloto comparte semillas con Common V2.
+M1–M10: funciones originales copiadas literalmente. commonWarehouse.m y AoA intactos.
+M11: caducidad y actualización de referencia; M12: selección adaptativa;
+M13: regresión robusta calibrada y coste gaussiano heterocedástico;
+M14: añade detección marginal aproximada; M15: cambio de máscara, prior temporal
+y proyección a malla. Selección secuencial en validación, no búsqueda exhaustiva.
+Calibración 100 activos, semilla 9000, dos posiciones por activo; regresión sobre
+RSSI recibido, susceptible a sesgo de censura. Varianza residual aproximada,
+probabilidad de detección aproximada por cuadratura; no likelihood conjunta exacta.
+No usa truth ni channel del test para estimar; truth solo para medir error.
+Los IC son individuales, sin ajuste por comparaciones múltiples.
+O2 se evalúa por media global y límite inferior IC95. No garantiza 90%.
+No se ha ejecutado MATLAB aquí. Los modos sweep/extended pueden tardar bastante.
+La comparación con AoA para densidades nuevas o semillas final requiere ejecutar
+AoA con las mismas configuraciones y semillas. No se ha cambiado AoA.

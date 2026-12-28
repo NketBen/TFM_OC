@@ -1,0 +1,9 @@
+V2.1 - MATLAB R2018b+ (Parallel Computing Toolbox opcional).
+Ejecutar primero RFID_RSSI_AoA_Comparison_v2_1_2026('quick',false,true).
+Medium: ('medium',true,true) o false para secuencial. Standard/full disponibles.
+Tercer argumento true reanuda; false elimina checkpoints del modo y recalcula.
+No ejecutar dos instancias del mismo modo simultaneamente. Ctrl+C: se conserva cada trabajo completo (ambos niveles); un trabajo interrumpido se repite.
+E0 calibra ambos algoritmos; E1 usa parametros congelados, mismos paquetes y angulos, solo filtrado por sensibilidad. RSSI se promedia sobre paquetes supervivientes. RANSAC semilla por activo/instante; subconjuntos diferentes implican candidatos diferentes.
+M10 calcula solo M6 y M10; verifica igualdad exacta con evaluador original en un activo por primera replica. M4 intacto. No se reduce malla ni numero de iteraciones RANSAC.
+CSV parciales, parametros y diferencias E1-E0. ETA aproximada por trabajos completos.
+No ejecutado en MATLAB en el entorno de desarrollo. No incluye colisiones MAC ni validacion bibliografica.

@@ -1,0 +1,62 @@
+TFM RFID activo - plataforma comun - evaluacion adicional de O9 para M16
+======================================================================
+Esta actualizacion parte del proyecto con las graficas comunes ya incorporadas.
+
+
+1. EJECUCION
+
+-Prueba unitaria de la evaluacion O9 para M16, sin simular los algoritmos:
+  test_O9_M16_common_2026
+
+-Ejecucion nominal (12 RX, S1-S3, 5 replicas de 100 activos):
+  RSSI_fingerprinting_common_1_2026('nominal')
+
+-Ejecucion piloto (20 RX, S1-S3, 5 replicas de 100 activos):
+  RSSI_fingerprinting_common_1_2026('pilot')
+
+-Comprobacion rapida (20 RX, S1-S2, 2 replicas):
+  RSSI_fingerprinting_common_1_2026('quick')
+
+Se conservan asimismo los modos sweep y final y sus configuraciones originales.
+Los modos sweep de RSSI y AoA no son automaticamente equivalentes.
+La primera funcion del archivo principal tiene su nombre original.
+El archivo principal contiene localmente toda la evaluacion y las graficas;
+la funcion independiente evaluarO9M16_common_2026.m sirve para las pruebas.
+
+2. CRITERIOS O9
+- Deteccion >=95%: al menos un reset del detector adaptativo real de M16
+  en los primeros 10 s desde la reubicacion (incluidos 0 y 10 s).
+  Esta ventana reproduce la convencion temporal de AoA M4 (dt=5 s).
+- Falsas alarmas medias <=0.10 por activo y ensayo: todos los resets
+  fuera de dicha ventana. Los resets adicionales dentro de la misma
+  ventana se registran separadamente, sin contarlos como falsas alarmas.
+- Recuperacion >=90%: primer par de estimaciones consecutivas, ambas
+  validas y con error <=2 m, a partir de la reubicacion real; el tiempo
+  se mide hasta la segunda estimacion. El limite de 15 s es inclusivo.
+  No se exige que exista deteccion para medir la recuperacion; los tres
+  criterios se comprueban por separado y conjuntamente.
+  Una estimacion perdida rompe la consecutividad. Los activos sin
+  deteccion o sin recuperacion se mantienen en sus respectivos denominadores.
+El reloj es el de la simulacion (dt=5 s). No representa latencia fisica.
+La verdad de referencia y el instante de cambio solo se usan al evaluar;
+no intervienen en las nuevas decisiones del estimador.
+
+3. SALIDAS NUEVAS
+En results/RSSI_common_<modo>/O9:
+  rssi_common_O9_M16_trazas.csv     - una fila por activo e instante
+  rssi_common_O9_M16_activos.csv    - una fila por activo y ensayo
+  rssi_common_O9_M16_replicas.csv   - una fila por replica
+  rssi_common_O9_M16_resumen.csv    - resumen por RX y escenario
+  rssi_common_O9_M16_resultados.mat - TT, AT, RT, ST, O9config, c
+En results/RSSI_common_<modo>/graficas:
+  rssi_common_O9_M16_S*.png/.fig
+  rssi_common_O9_M16_CDF_recuperacion_S*.png/.fig
+Se mantienen las salidas y graficas previas (una nueva ejecucion del mismo modo regenera los resultados de ese modo; archivar los anteriores si procede).
+El indicador O9_PointPass=1 significa que se satisfacen los tres umbrales
+puntuales simultaneamente. Los IC95 se calculan mediante Student sobre
+las tasas por replica; no se usan como criterio adicional de aprobacion.
+Las medianas de los retardos son condicionales a deteccion/recuperacion.
+La CDF de recuperacion utiliza todos los activos como denominador.
+La comprobacion automatica interna contrasta la cobertura y precision
+(global, antes y despues) de las trazas con el CSV original.
+

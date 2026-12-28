@@ -1,0 +1,6 @@
+V2.2 - Diagnostico offline de V2.1
+Copiar el archivo .m al directorio de trabajo MATLAB. Descomprimir los resultados Standard conservando replicas.csv y example_*.mat en una misma carpeta.
+Ejecutar RFID_RSSI_AoA_Diagnostics_v2_2_2026('results/comparison_v21_standard') o indicar la ruta real.
+No requiere repetir simulaciones ni Parallel Computing Toolbox. Salida diagnostics_v22: CSV, PNG 300 dpi y FIG editables.
+Los IC t son individuales por replica, no simultaneos. Los ejemplos corresponden solo a replica 1; no representan toda la campana. CDF global conserva fallos en denominador. DetectionProxy significa al menos un receptor con RSSI finito, no deteccion MAC. Observable3 significa >=3 receptores, no garantiza geometria suficiente. Recovery exige dos muestras consecutivas <=2 m; demora hasta primera de ambas, no alarma del detector. No hay coordenadas finales estimadas guardadas: mapas de error en posicion real, no trayectorias estimadas. AoA raw es estimacion previa al filtro. No hay datos por paquete ni colisiones. Se replica la geometria V2.1 incluso su posible defecto en segmentos paralelos a ejes dentro de una estanteria; corregir en una futura simulacion, no alterar retrospectivamente los resultados.
+No ejecutado en MATLAB en el entorno de desarrollo; revisar cualquier error de compatibilidad. Recomendado MATLAB R2019b o posterior.

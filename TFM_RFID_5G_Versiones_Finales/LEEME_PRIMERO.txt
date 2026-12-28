@@ -1,0 +1,94 @@
+TFM RFID ACTIVO Y 5G - RECOPILACION DE VERSIONES FINALES
+======================================================
+Este paquete recupera las versiones MATLAB finales disponibles en los
+archivos fuente guardados, sin modificar los algoritmos ni sus parametros.
+Se ha separado cada linea de trabajo para evitar conflictos de nombres.
+No incluye la memoria Word o PDF: es una recopilacion de software.
+
+ESTRUCTURA
+01_Plataforma_comun_final
+  Version principal recomendada para la memoria final:
+  RSSI M1-M15 y M16 hibrido, AoA M1-M4, commonWarehouse,
+  graficas, evaluacion O9 de M16 y comprobacion de emparejamiento.
+  Conserva la actualizacion mas reciente del programa RSSI.
+02_Localizacion_independiente
+  RSSI_fingerprinting_v1_0_2026.m y AoA_RANSAC_v1_0_2026.m.
+  Versiones originales definitivas de las campanas independientes.
+03_Comunicaciones_RFID_5G
+  RFID_5G_Communication_v2_0_2026.m. Modelo conceptual separado
+  de acceso radio, colisiones, transporte, capacidad y autonomia.
+04_Comparacion_y_diagnostico
+  RFID_RSSI_AoA_Comparison_v2_1_2026.m (comparacion optimizada E0/E1)
+  y RFID_RSSI_AoA_Diagnostics_v2_2_2026.m (postprocesado).
+  Contiene la V2.0 de comparacion solo como referencia historica.
+05_RSSI_V3_experimental
+  RSSI_fingerprinting_v3_2026.m con progreso y sus dependencias
+  originales. Es una rama experimental RSSI M1-M15; no sustituye
+  al programa hibrido M16 de la carpeta 01.
+06_Referencia_piloto_original
+  Copia archivada historica de la plataforma comun anterior a las
+  graficas y a la instrumentacion O9, con resultados del piloto AoA
+  y quick RSSI conservados en el paquete de procedencia.
+07_Resultados_archivados
+  Resultados CSV, MAT y figuras historicos presentes en el paquete
+  recuperado: campanas independientes y de plataforma comun.
+  Se conservan por separado para no sobrescribirlos al simular.
+MANIFIESTO_SHA256.csv
+  Ruta, tamano y SHA-256 de cada fichero recuperado y su procedencia.
+  Un hash identifica los bytes, no certifica que un programa haya
+  producido un resultado determinado.
+
+INSTRUCCIONES DE EJECUCION (MATLAB)
+Extraer el ZIP. Abrir MATLAB en la carpeta del programa que se desea
+ejecutar. No anadir todas las carpetas al path mediante genpath: varias
+contienen funciones homonimas. Si se cambia de campana, verificar which
+<nombre_de_funcion> -all y retirar carpetas antiguas del path.
+
+01 - Plataforma comun final (recomendada)
+  test_O9_M16_common_2026
+  RSSI_fingerprinting_common_1_2026('nominal')
+  AoA_RANSAC_common_1_2026('nominal')
+  RSSI_fingerprinting_common_1_2026('pilot')
+  AoA_RANSAC_common_1_2026('pilot')
+
+Nominal: 12 RX; pilot: 20 RX. Ambos programas comparten 100 activos de
+prueba, 5 replicas, 3 escenarios y 40 activos de validacion en estos
+dos modos. Las nuevas salidas O9 de M16 se generan en
+results/RSSI_common_<modo>/O9. Para el cumplimiento de O9 revisar
+rssi_common_O9_M16_resumen.csv. Leer LEEME_O9_M16.txt.
+
+Se mantienen los modos quick, sweep y final. En el sweep de esta copia
+RSSI usa 20 activos de prueba y AoA 100; no comparar directamente como
+si fueran estrictamente pareados. verificar_pareado.m requiere los MAT
+individuales de entradas comunes en los directorios que indica su
+codigo; los CSV agregados existentes no bastan para certificarlo.
+
+02 - Campanas independientes
+  RSSI_fingerprinting_v1_0_2026
+  AoA_RANSAC_v1_0_2026
+
+03 - Comunicaciones
+  RFID_5G_Communication_v2_0_2026('quick')
+  RFID_5G_Communication_v2_0_2026('standard')
+  RFID_5G_Communication_v2_0_2026('full')
+  Este estudio conserva su modelo original; no supone que las colisiones
+  se hayan integrado en la evaluacion de M16.
+
+04 - Comparacion y diagnostico
+  RFID_RSSI_AoA_Comparison_v2_1_2026('medium')
+  RFID_RSSI_AoA_Diagnostics_v2_2_2026(fullfile('results','comparison_v21_medium'))
+  Para resultados standard utilizar 'standard' y comparison_v21_standard.
+  El diagnostico exige una replicas.csv existente del programa V2.1.
+  Consultar los LEEME originales antes de la ejecucion.
+
+05 - RSSI V3 experimental
+  RSSI_fingerprinting_v3_2026('quick')
+  RSSI_fingerprinting_v3_2026('pilot')
+
+VALIDACION DE LA RECUPERACION
+Se han verificado la integridad del ZIP y la identidad byte a byte de
+los archivos recuperados respecto de sus fuentes. No se han ejecutado
+simulaciones ni generado resultados nuevos. En particular la nueva
+evaluacion O9 para M16 debe ejecutarse en MATLAB y verificarse antes de
+declarar el objetivo cumplido. La evaluacion original del programa de
+comunicaciones sigue siendo independiente.

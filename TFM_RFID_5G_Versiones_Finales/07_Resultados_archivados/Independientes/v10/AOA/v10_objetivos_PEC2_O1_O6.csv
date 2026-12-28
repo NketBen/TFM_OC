@@ -1,0 +1,19 @@
+Receptores,Objetivo,Valor,Umbral,Unidad,Origen,Cumple,IC95Inferior,CumpleIC95Reforzado
+12,O1,100,95,%,Simulacion AoA M4,1,100,1
+12,O2,99.9027777777778,90,%,Simulacion AoA M4,1,99.8513621276815,1
+12,O3,0.088,1,s,Modelo analitico,1,NaN,0
+12,O4,2.588,5,s,Modelo analitico,1,NaN,0
+12,O5,5.21495388025162,1,anios,Modelo energetico,1,NaN,0
+12,O6,0.555555555555556,1,adimensional,Modelo de cola,1,NaN,0
+16,O1,100,95,%,Simulacion AoA M4,1,100,1
+16,O2,99.9768518518518,90,%,Simulacion AoA M4,1,99.9565280316415,1
+16,O3,0.088,1,s,Modelo analitico,1,NaN,0
+16,O4,2.588,5,s,Modelo analitico,1,NaN,0
+16,O5,5.21495388025162,1,anios,Modelo energetico,1,NaN,0
+16,O6,0.555555555555556,1,adimensional,Modelo de cola,1,NaN,0
+20,O1,100,95,%,Simulacion AoA M4,1,100,1
+20,O2,100,90,%,Simulacion AoA M4,1,100,1
+20,O3,0.088,1,s,Modelo analitico,1,NaN,0
+20,O4,2.588,5,s,Modelo analitico,1,NaN,0
+20,O5,5.21495388025162,1,anios,Modelo energetico,1,NaN,0
+20,O6,0.555555555555556,1,adimensional,Modelo de cola,1,NaN,0
